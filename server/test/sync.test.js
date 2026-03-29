@@ -123,32 +123,32 @@ global.fetch = async (url) => {
   throw new Error(`Unexpected URL: ${url}`);
 };
 
-function resetTestData() {
-  initDb();
-  seedDbFromConfig();
+async function resetTestData() {
+  await initDb();
+  await seedDbFromConfig();
 
-  db.prepare('DELETE FROM rosters').run();
-  db.prepare('DELETE FROM captain_selections').run();
-  db.prepare('DELETE FROM points_log').run();
-  db.prepare('DELETE FROM matches').run();
-  db.prepare('UPDATE users SET total_points = 0').run();
+  await db.prepare('DELETE FROM rosters').run();
+  await db.prepare('DELETE FROM captain_selections').run();
+  await db.prepare('DELETE FROM points_log').run();
+  await db.prepare('DELETE FROM matches').run();
+  await db.prepare('UPDATE users SET total_points = 0').run();
 
   const insertRoster = db.prepare(`
     INSERT INTO rosters (user_id, player_id, player_name, ipl_team, is_captain)
     VALUES (?, ?, ?, ?, 0)
   `);
 
-  insertRoster.run(1, 'p1', 'Captain One', 'Mumbai Indians');
-  insertRoster.run(2, 'p2', 'Bowler Two', 'Chennai Super Kings');
-  insertRoster.run(3, 'p3', 'Utility Three', 'Mumbai Indians');
-  insertRoster.run(4, 'p4', 'Bench Four', 'Chennai Super Kings');
+  await insertRoster.run(1, 'p1', 'Captain One', 'Mumbai Indians');
+  await insertRoster.run(2, 'p2', 'Bowler Two', 'Chennai Super Kings');
+  await insertRoster.run(3, 'p3', 'Utility Three', 'Mumbai Indians');
+  await insertRoster.run(4, 'p4', 'Bench Four', 'Chennai Super Kings');
 
-  db.prepare(`
+  await db.prepare(`
     INSERT INTO matches (match_id, date, processed, home_team, away_team, starts_at_utc, raw_payload)
     VALUES (?, ?, 0, 'Mumbai Indians', 'Chennai Super Kings', ?, '{}')
   `).run(matchId, targetDate, `${targetDate}T14:00:00.000Z`);
 
-  db.prepare(`
+  await db.prepare(`
     INSERT INTO captain_selections
       (user_id, match_id, selection_date, player_id, player_name, is_auto_assigned, multiplier, chip_used, created_at)
     VALUES
@@ -157,13 +157,14 @@ function resetTestData() {
 }
 
 test.after(() => {
-  db.close();
+  const closePromise = db.close();
   fs.rmSync(tempDir, { recursive: true, force: true });
+  return closePromise;
 });
 
 test('runDailySync applies captain multiplier and stores points once', async () => {
   scorecardVersion = 1;
-  resetTestData();
+  await resetTestData();
 
   const result = await runDailySync(targetDate);
 
@@ -175,7 +176,7 @@ test('runDailySync applies captain multiplier and stores points once', async () 
     { userId: 4, username: 'yajat', points: 0 },
   ]);
 
-  const totals = db.prepare('SELECT id, total_points AS totalPoints FROM users ORDER BY id ASC').all();
+  const totals = await db.prepare('SELECT id, total_points AS totalPoints FROM users ORDER BY id ASC').all();
   assert.deepEqual(totals, [
     { id: 1, totalPoints: 160 },
     { id: 2, totalPoints: 128 },
@@ -183,7 +184,7 @@ test('runDailySync applies captain multiplier and stores points once', async () 
     { id: 4, totalPoints: 0 },
   ]);
 
-  const logs = db.prepare('SELECT user_id AS userId, points_scored AS pointsScored FROM points_log ORDER BY user_id ASC').all();
+  const logs = await db.prepare('SELECT user_id AS userId, points_scored AS pointsScored FROM points_log ORDER BY user_id ASC').all();
   assert.deepEqual(logs, [
     { userId: 1, pointsScored: 160 },
     { userId: 2, pointsScored: 128 },
@@ -194,7 +195,7 @@ test('runDailySync applies captain multiplier and stores points once', async () 
 
 test('runDailySync force mode replaces prior totals instead of double-counting', async () => {
   scorecardVersion = 1;
-  resetTestData();
+  await resetTestData();
   await runDailySync(targetDate);
 
   scorecardVersion = 2;
@@ -208,7 +209,7 @@ test('runDailySync force mode replaces prior totals instead of double-counting',
     { userId: 4, username: 'yajat', points: 8 },
   ]);
 
-  const totals = db.prepare('SELECT id, total_points AS totalPoints FROM users ORDER BY id ASC').all();
+  const totals = await db.prepare('SELECT id, total_points AS totalPoints FROM users ORDER BY id ASC').all();
   assert.deepEqual(totals, [
     { id: 1, totalPoints: 344 },
     { id: 2, totalPoints: 23 },

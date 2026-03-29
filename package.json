@@ -10,6 +10,11 @@
     "sync:manual": "npm run sync --prefix server",
     "test": "npm run test --prefix server && npm run lint --prefix web && npm run build --prefix web"
   },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "luxon": "^3.7.2",
+    "pg": "^8.16.3"
+  },
   "devDependencies": {
     "concurrently": "^9.2.1"
   }

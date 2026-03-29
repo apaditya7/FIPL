@@ -2,7 +2,7 @@ import '../loadEnv.js';
 import { initDb } from '../db.js';
 import { runDailySync } from '../services/leagueService.js';
 
-initDb();
+await initDb();
 
 const targetDate = process.argv[2];
 const force = process.argv.includes('--force');

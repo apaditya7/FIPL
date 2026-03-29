@@ -11,7 +11,7 @@ function normalizePlayerName(name) {
   return name?.toLowerCase().replace(/[^a-z0-9]+/g, '') || '';
 }
 
-function getUsers() {
+async function getUsers() {
   return db.prepare(`
     SELECT id, username, team_name, total_points, is_admin
     FROM users
@@ -19,7 +19,7 @@ function getUsers() {
   `).all();
 }
 
-function getUsersInTeamOrder() {
+async function getUsersInTeamOrder() {
   return db.prepare(`
     SELECT id, username, team_name, total_points, is_admin
     FROM users
@@ -27,7 +27,7 @@ function getUsersInTeamOrder() {
   `).all();
 }
 
-function getRoster(userId) {
+async function getRoster(userId) {
   return db.prepare(`
     SELECT user_id, player_id, player_name, ipl_team
     FROM rosters
@@ -36,8 +36,8 @@ function getRoster(userId) {
   `).all(userId);
 }
 
-function upsertMatch(match) {
-  db.prepare(`
+async function upsertMatch(match) {
+  await db.prepare(`
     INSERT INTO matches (match_id, date, processed, home_team, away_team, starts_at_utc, raw_payload)
     VALUES (@matchId, @date, 0, @homeTeam, @awayTeam, @startsAtUtc, @rawPayload)
     ON CONFLICT(match_id) DO UPDATE SET
@@ -56,7 +56,7 @@ function upsertMatch(match) {
   });
 }
 
-function getStoredMatchByDate(date) {
+async function getStoredMatchByDate(date) {
   return db.prepare(`
     SELECT match_id AS matchId, date, processed, home_team AS homeTeam, away_team AS awayTeam, starts_at_utc AS startsAtUtc
     FROM matches
@@ -66,7 +66,7 @@ function getStoredMatchByDate(date) {
   `).get(date);
 }
 
-function getStoredMatchesByDate(date) {
+async function getStoredMatchesByDate(date) {
   return db.prepare(`
     SELECT match_id AS matchId, date, processed, home_team AS homeTeam, away_team AS awayTeam, starts_at_utc AS startsAtUtc
     FROM matches
@@ -80,7 +80,7 @@ async function getMatchesForDate(date) {
 
   if (matches.length) {
     for (const match of matches) {
-      upsertMatch(match);
+      await upsertMatch(match);
     }
     return matches;
   }
@@ -111,7 +111,7 @@ export async function refreshTodayMatch() {
 
 export async function refetchTodayMatchIfMissing() {
   const todaySgt = todayInZone(SGT_ZONE);
-  const existing = getStoredMatchByDate(todaySgt);
+  const existing = await getStoredMatchByDate(todaySgt);
   if (existing) {
     throw new Error('Today already has a fixture.');
   }
@@ -124,7 +124,7 @@ export async function refetchTodayMatchIfMissing() {
   return result;
 }
 
-function getStoredMatch(matchId) {
+async function getStoredMatch(matchId) {
   return db.prepare(`
     SELECT match_id AS matchId, date, processed, home_team AS homeTeam, away_team AS awayTeam, starts_at_utc AS startsAtUtc
     FROM matches
@@ -132,7 +132,7 @@ function getStoredMatch(matchId) {
   `).get(matchId);
 }
 
-function getCaptainSelection(userId, matchId) {
+async function getCaptainSelection(userId, matchId) {
   return db.prepare(`
     SELECT user_id AS userId, match_id AS matchId, player_id AS playerId, player_name AS playerName,
            is_auto_assigned AS isAutoAssigned, multiplier
@@ -141,7 +141,7 @@ function getCaptainSelection(userId, matchId) {
   `).get(userId, matchId);
 }
 
-function getCaptainSelectionForDate(userId, selectionDate) {
+async function getCaptainSelectionForDate(userId, selectionDate) {
   return db.prepare(`
     SELECT user_id AS userId, match_id AS matchId, selection_date AS selectionDate, player_id AS playerId, player_name AS playerName,
            is_auto_assigned AS isAutoAssigned, multiplier
@@ -152,33 +152,33 @@ function getCaptainSelectionForDate(userId, selectionDate) {
   `).get(userId, selectionDate);
 }
 
-function clearRosterCaptainFlags(userId) {
-  db.prepare('UPDATE rosters SET is_captain = 0 WHERE user_id = ?').run(userId);
+async function clearRosterCaptainFlags(userId) {
+  await db.prepare('UPDATE rosters SET is_captain = 0 WHERE user_id = ?').run(userId);
 }
 
-function setRosterCaptainFlag(userId, playerId) {
-  db.prepare('UPDATE rosters SET is_captain = 1 WHERE user_id = ? AND player_id = ?').run(userId, playerId);
+async function setRosterCaptainFlag(userId, playerId) {
+  await db.prepare('UPDATE rosters SET is_captain = 1 WHERE user_id = ? AND player_id = ?').run(userId, playerId);
 }
 
-function clearAllRosterCaptainFlags() {
-  db.prepare('UPDATE rosters SET is_captain = 0').run();
+async function clearAllRosterCaptainFlags() {
+  await db.prepare('UPDATE rosters SET is_captain = 0').run();
 }
 
-function syncRosterCaptainFlags(matchId) {
-  clearAllRosterCaptainFlags();
+async function syncRosterCaptainFlags(matchId) {
+  await clearAllRosterCaptainFlags();
 
   if (!matchId) {
     return;
   }
 
-  const selections = db.prepare(`
+  const selections = await db.prepare(`
     SELECT user_id AS userId, player_id AS playerId
     FROM captain_selections
     WHERE match_id = ?
   `).all(matchId);
 
   for (const selection of selections) {
-    setRosterCaptainFlag(selection.userId, selection.playerId);
+    await setRosterCaptainFlag(selection.userId, selection.playerId);
   }
 }
 
@@ -204,13 +204,13 @@ export async function ensureTodayCaptainsLocked() {
   const teamsPlayingToday = new Set(matches.flatMap((match) => [match.homeTeam, match.awayTeam]));
 
   let assignedCount = 0;
-  for (const user of getUsers()) {
-    const existing = getCaptainSelectionForDate(user.id, todaySgt);
+  for (const user of await getUsers()) {
+    const existing = await getCaptainSelectionForDate(user.id, todaySgt);
     if (existing) {
       continue;
     }
 
-    const roster = getRoster(user.id);
+    const roster = await getRoster(user.id);
     const eligible = roster.filter((player) => {
       if (!captainConfig.auto_assign_only_from_playing_teams) {
         return true;
@@ -225,7 +225,7 @@ export async function ensureTodayCaptainsLocked() {
     }
 
     const selected = chooseRandom(pool);
-    saveCaptainSelection({
+    await saveCaptainSelection({
       userId: user.id,
       matchId: representativeMatch.matchId,
       selectionDate: todaySgt,
@@ -240,7 +240,7 @@ export async function ensureTodayCaptainsLocked() {
   return { locked: true, assignedCount, matchId: representativeMatch.matchId };
 }
 
-function saveCaptainSelection({
+async function saveCaptainSelection({
   userId,
   matchId,
   selectionDate,
@@ -249,7 +249,7 @@ function saveCaptainSelection({
   isAutoAssigned,
   multiplier,
 }) {
-  db.prepare(`
+  await db.prepare(`
     INSERT INTO captain_selections
       (user_id, match_id, selection_date, player_id, player_name, is_auto_assigned, multiplier, chip_used, created_at)
     VALUES
@@ -272,12 +272,12 @@ function saveCaptainSelection({
     createdAt: toUtcIso(DateTime.utc()),
   });
 
-  clearRosterCaptainFlags(userId);
-  setRosterCaptainFlag(userId, playerId);
+  await clearRosterCaptainFlags(userId);
+  await setRosterCaptainFlag(userId, playerId);
 }
 
 export async function selectCaptain({ userId, playerId }) {
-  const user = db.prepare('SELECT id FROM users WHERE id = ?').get(userId);
+  const user = await db.prepare('SELECT id FROM users WHERE id = ?').get(userId);
   if (!user) {
     throw new Error('User not found.');
   }
@@ -293,7 +293,7 @@ export async function selectCaptain({ userId, playerId }) {
     throw new Error('Captain selection is locked for today.');
   }
 
-  const rosterPlayer = db.prepare(`
+  const rosterPlayer = await db.prepare(`
     SELECT player_id, player_name, ipl_team
     FROM rosters
     WHERE user_id = ? AND player_id = ?
@@ -308,7 +308,7 @@ export async function selectCaptain({ userId, playerId }) {
   }
 
   const representativeMatch = getRepresentativeMatch(matches);
-  saveCaptainSelection({
+  await saveCaptainSelection({
     userId,
     matchId: representativeMatch.matchId,
     selectionDate: todaySgt,
@@ -321,7 +321,7 @@ export async function selectCaptain({ userId, playerId }) {
   return getCaptainSelectionForDate(userId, todaySgt);
 }
 
-function getAllSelectionsForDate(selectionDate) {
+async function getAllSelectionsForDate(selectionDate) {
   return db.prepare(`
     SELECT cs.user_id AS userId, u.username, u.team_name AS teamName, cs.player_id AS playerId,
            cs.player_name AS playerName, cs.is_auto_assigned AS isAutoAssigned, cs.multiplier
@@ -332,7 +332,7 @@ function getAllSelectionsForDate(selectionDate) {
   `).all(selectionDate);
 }
 
-function getLastProcessedLog() {
+async function getLastProcessedLog() {
   return db.prepare(`
     SELECT pl.created_at AS createdAt, pl.match_id AS matchId, m.date
     FROM points_log pl
@@ -342,8 +342,8 @@ function getLastProcessedLog() {
   `).get();
 }
 
-function getBreakdownsForDate(date) {
-  const rows = db.prepare(`
+async function getBreakdownsForDate(date) {
+  const rows = await db.prepare(`
     SELECT pl.user_id AS userId, u.username, u.team_name AS teamName, pl.breakdown_json AS breakdownJson
     FROM points_log pl
     JOIN users u ON u.id = pl.user_id
@@ -398,17 +398,18 @@ export async function getLeagueState() {
   const representativeMatch = getRepresentativeMatch(matches);
   const lockTime = getCaptainLockTime(matches.length || 1);
   const locked = matches.length ? isPastLock(todaySgt, lockTime, SGT_ZONE) : false;
-  const selections = matches.length && locked ? getAllSelectionsForDate(todaySgt) : [];
-  syncRosterCaptainFlags(representativeMatch?.matchId || null);
-  const teams = getUsersInTeamOrder().map((user) => ({
+  const selections = matches.length && locked ? await getAllSelectionsForDate(todaySgt) : [];
+  await syncRosterCaptainFlags(representativeMatch?.matchId || null);
+  const usersInOrder = await getUsersInTeamOrder();
+  const teams = await Promise.all(usersInOrder.map(async (user) => ({
     ...user,
-    roster: getRoster(user.id),
-    captainSelection: getCaptainSelectionForDate(user.id, todaySgt),
-  }));
-  const lastProcessed = getLastProcessedLog() || null;
+    roster: await getRoster(user.id),
+    captainSelection: await getCaptainSelectionForDate(user.id, todaySgt),
+  })));
+  const lastProcessed = await getLastProcessedLog() || null;
 
   return {
-    leaderboard: getUsers(),
+    leaderboard: await getUsers(),
     teams,
     currentMatch: representativeMatch
       ? {
@@ -423,7 +424,7 @@ export async function getLeagueState() {
       lockTimezone: SGT_ZONE,
       syncTimezone: SGT_ZONE,
       lastProcessed,
-      lastProcessedBreakdowns: lastProcessed ? getBreakdownsForDate(lastProcessed.date) : [],
+      lastProcessedBreakdowns: lastProcessed ? await getBreakdownsForDate(lastProcessed.date) : [],
       pendingSyncDate: getYesterdayInZone(SGT_ZONE),
       todayIst: todaySgt,
     },
@@ -434,8 +435,8 @@ export async function runPendingSync() {
   return runDailySync(getYesterdayInZone(SGT_ZONE), { force: false });
 }
 
-function getMatchToSync(targetDate) {
-  const existing = getStoredMatchByDate(targetDate);
+async function getMatchToSync(targetDate) {
+  const existing = await getStoredMatchByDate(targetDate);
 
   if (existing) {
     return existing;
@@ -444,8 +445,8 @@ function getMatchToSync(targetDate) {
   return null;
 }
 
-function logPoints({ userId, matchId, pointsScored, breakdown }) {
-  db.prepare(`
+async function logPoints({ userId, matchId, pointsScored, breakdown }) {
+  await db.prepare(`
     INSERT INTO points_log (user_id, match_id, points_scored, breakdown_json, created_at)
     VALUES (@userId, @matchId, @pointsScored, @breakdown, @createdAt)
     ON CONFLICT(user_id, match_id) DO NOTHING
@@ -458,17 +459,17 @@ function logPoints({ userId, matchId, pointsScored, breakdown }) {
   });
 }
 
-function markMatchProcessed(matchId) {
-  db.prepare('UPDATE matches SET processed = 1 WHERE match_id = ?').run(matchId);
+async function markMatchProcessed(matchId) {
+  await db.prepare('UPDATE matches SET processed = 1 WHERE match_id = ?').run(matchId);
 }
 
-function addUserPoints(userId, points) {
-  db.prepare('UPDATE users SET total_points = total_points + ? WHERE id = ?').run(points, userId);
+async function addUserPoints(userId, points) {
+  await db.prepare('UPDATE users SET total_points = total_points + ? WHERE id = ?').run(points, userId);
 }
 
 export async function runDailySync(targetDate = getYesterdayInZone(SGT_ZONE), { force = false } = {}) {
   const matches = await getMatchesForDate(targetDate);
-  const storedFallback = getMatchToSync(targetDate);
+  const storedFallback = await getMatchToSync(targetDate);
   const dailyMatches = matches.length ? matches : (storedFallback ? [storedFallback] : []);
 
   if (!dailyMatches.length) {
@@ -477,8 +478,8 @@ export async function runDailySync(targetDate = getYesterdayInZone(SGT_ZONE), { 
 
   const preparedMatches = [];
   for (const match of dailyMatches) {
-    upsertMatch(match);
-    const storedMatch = getStoredMatch(match.matchId);
+    await upsertMatch(match);
+    const storedMatch = await getStoredMatch(match.matchId);
     if (storedMatch?.processed && !force) {
       continue;
     }
@@ -499,18 +500,18 @@ export async function runDailySync(targetDate = getYesterdayInZone(SGT_ZONE), { 
     preparedMatches.push({ match, playerMap, playerNameMap });
   }
 
-  const users = getUsers();
+  const users = await getUsers();
   const results = new Map(users.map((user) => [user.id, { userId: user.id, username: user.username, points: 0 }]));
-  const transaction = db.transaction(() => {
+  const transaction = db.transaction(async () => {
     for (const { match, playerMap, playerNameMap } of preparedMatches) {
       for (const user of users) {
-        const existingLog = db.prepare('SELECT id FROM points_log WHERE user_id = ? AND match_id = ?').get(user.id, match.matchId);
+        const existingLog = await db.prepare('SELECT id FROM points_log WHERE user_id = ? AND match_id = ?').get(user.id, match.matchId);
         if (existingLog && !force) {
           continue;
         }
 
-        const roster = getRoster(user.id);
-        const captain = getCaptainSelectionForDate(user.id, targetDate);
+        const roster = await getRoster(user.id);
+        const captain = await getCaptainSelectionForDate(user.id, targetDate);
         const breakdown = [];
         let total = 0;
 
@@ -535,26 +536,26 @@ export async function runDailySync(targetDate = getYesterdayInZone(SGT_ZONE), { 
         }
 
         if (force && existingLog) {
-          const prior = db.prepare('SELECT points_scored AS pointsScored FROM points_log WHERE user_id = ? AND match_id = ?').get(user.id, match.matchId);
-          db.prepare('DELETE FROM points_log WHERE user_id = ? AND match_id = ?').run(user.id, match.matchId);
-          addUserPoints(user.id, -prior.pointsScored);
+          const prior = await db.prepare('SELECT points_scored AS pointsScored FROM points_log WHERE user_id = ? AND match_id = ?').get(user.id, match.matchId);
+          await db.prepare('DELETE FROM points_log WHERE user_id = ? AND match_id = ?').run(user.id, match.matchId);
+          await addUserPoints(user.id, -prior.pointsScored);
         }
 
-        logPoints({
+        await logPoints({
           userId: user.id,
           matchId: match.matchId,
           pointsScored: total,
           breakdown,
         });
-        addUserPoints(user.id, total);
+        await addUserPoints(user.id, total);
         results.get(user.id).points += total;
       }
 
-      markMatchProcessed(match.matchId);
+      await markMatchProcessed(match.matchId);
     }
   });
 
-  transaction();
+  await transaction();
   if (!preparedMatches.length) {
     return { skipped: true, reason: 'All matches already processed.', matchIds: dailyMatches.map((match) => match.matchId), date: targetDate };
   }
