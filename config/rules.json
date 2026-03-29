@@ -1,0 +1,48 @@
+{
+  "timezones": {
+    "lock_zone": "Asia/Kolkata",
+    "sync_zone": "Asia/Singapore"
+  },
+  "captain": {
+    "single_match_lock_time_sgt": "21:45",
+    "double_header_lock_time_sgt": "18:15",
+    "default_multiplier": 2,
+    "auto_assign_only_from_playing_teams": true
+  },
+  "schedule": {
+    "league_name": "Indian Premier League",
+    "manual_match_overrides": []
+  },
+  "points": {
+    "run": 1,
+    "boundary": 1,
+    "six": 2,
+    "half_century": 20,
+    "century": 50,
+    "duck": -10,
+    "wicket": 25,
+    "three_wicket_haul":8,
+    "four_wicket_haul": 16,
+    "five_wicket_haul": 25,
+    "maiden_over": 8,
+    "catch": 8,
+    "stumping_or_direct_run_out": 12,
+    "run_out_assist": 8,
+    "strike_rate": [
+      { "min_balls": 10, "min": 60, "max": 70, "points": -2 },
+      { "min_balls": 10, "min": 50, "max": 59.99, "points": -4 },
+      { "min_balls": 10, "max": 49.99, "points": -6 },
+      { "min_balls": 10, "min": 130, "max": 150, "points": 2 },
+      { "min_balls": 10, "min": 150.01, "max": 170, "points": 4 },
+      { "min_balls": 10, "min": 170.01, "points": 6 }
+    ],
+    "economy_rate": [
+      { "min_overs": 2, "max": 3.99, "points": 6 },
+      { "min_overs": 2, "min": 4, "max": 4.99, "points": 4 },
+      { "min_overs": 2, "min": 5, "max": 6, "points": 2 },
+      { "min_overs": 2, "min": 9, "max": 10, "points": -2 },
+      { "min_overs": 2, "min": 10.01, "max": 11, "points": -4 },
+      { "min_overs": 2, "min": 11.01, "points": -6 }
+    ]
+  }
+}

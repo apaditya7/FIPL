@@ -1,0 +1,16 @@
+{
+  "name": "ipl-private-fantasy-league",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "concurrently \"npm run dev --prefix server\" \"npm run dev --prefix web\"",
+    "build": "npm run build --prefix web",
+    "start": "npm run start --prefix server",
+    "db:seed": "npm run seed --prefix server",
+    "sync:manual": "npm run sync --prefix server",
+    "test": "npm run test --prefix server && npm run lint --prefix web && npm run build --prefix web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

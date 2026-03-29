@@ -1,0 +1,9 @@
+node_modules/
+server/node_modules/
+web/node_modules/
+web/dist/
+.env
+.env.local
+fantasy_league.db
+fantasy_league.db-shm
+fantasy_league.db-wal

@@ -1,0 +1,430 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "ap",
+      "password": "ipl2025",
+      "team_name": "vanta",
+      "is_admin": true,
+      "roster": [
+        {
+          "player_id": "aiden-markram",
+          "player_name": "Aiden Markram",
+          "ipl_team": "Lucknow Super Giants"
+        },
+        {
+          "player_id": "b-sai-sudharsan",
+          "player_name": "B Sai Sudharsan",
+          "ipl_team": "Gujarat Titans"
+        },
+        {
+          "player_id": "bhuvneshwar-kumar",
+          "player_name": "Bhuvneshwar Kumar",
+          "ipl_team": "Royal Challengers Bengaluru"
+        },
+        {
+          "player_id": "devdutt-padikkal",
+          "player_name": "Devdutt Padikkal",
+          "ipl_team": "Royal Challengers Bengaluru"
+        },
+        {
+          "player_id": "finn-allen",
+          "player_name": "Finn Allen",
+          "ipl_team": "Kolkata Knight Riders"
+        },
+        {
+          "player_id": "hardik-pandya",
+          "player_name": "Hardik Pandya",
+          "ipl_team": "Mumbai Indians"
+        },
+        {
+          "player_id": "ishan-kishan",
+          "player_name": "Ishan Kishan",
+          "ipl_team": "Sunrisers Hyderabad"
+        },
+        {
+          "player_id": "krunal-pandya",
+          "player_name": "Krunal Pandya",
+          "ipl_team": "Royal Challengers Bengaluru"
+        },
+        {
+          "player_id": "marco-jansen",
+          "player_name": "Marco Jansen",
+          "ipl_team": "Punjab Kings"
+        },
+        {
+          "player_id": "mitchell-marsh",
+          "player_name": "Mitchell Marsh",
+          "ipl_team": "Lucknow Super Giants"
+        },
+        {
+          "player_id": "nehal-wadhera",
+          "player_name": "Nehal Wadhera",
+          "ipl_team": "Punjab Kings"
+        },
+        {
+          "player_id": "phil-salt",
+          "player_name": "Philip Salt",
+          "ipl_team": "Royal Challengers Bengaluru"
+        },
+        {
+          "player_id": "prabhsimran-singh",
+          "player_name": "Prabhsimran Singh",
+          "ipl_team": "Punjab Kings"
+        },
+        {
+          "player_id": "prasidh-krishna",
+          "player_name": "Prasidh Krishna",
+          "ipl_team": "Gujarat Titans"
+        },
+        {
+          "player_id": "priyansh-arya",
+          "player_name": "Priyansh Arya",
+          "ipl_team": "Punjab Kings"
+        },
+        {
+          "player_id": "rachin-ravindra",
+          "player_name": "Rachin Ravindra",
+          "ipl_team": "Kolkata Knight Riders"
+        },
+        {
+          "player_id": "sanju-samson",
+          "player_name": "Sanju Samson",
+          "ipl_team": "Chennai Super Kings"
+        },
+        {
+          "player_id": "shivam-dube",
+          "player_name": "Shivam Dube",
+          "ipl_team": "Chennai Super Kings"
+        },
+        {
+          "player_id": "trent-boult",
+          "player_name": "Trent Boult",
+          "ipl_team": "Mumbai Indians"
+        },
+        {
+          "player_id": "varun-chakaravarthy",
+          "player_name": "Varun Chakaravarthy",
+          "ipl_team": "Kolkata Knight Riders"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "username": "dhruv",
+      "password": "ipl2025",
+      "team_name": "lambda loudas",
+      "is_admin": false,
+      "roster": [
+        {
+          "player_id": "ajinkya-rahane",
+          "player_name": "Ajinkya Rahane",
+          "ipl_team": "Kolkata Knight Riders"
+        },
+        {
+          "player_id": "angkrish-raghuvanshi",
+          "player_name": "Angkrish Raghuvanshi",
+          "ipl_team": "Kolkata Knight Riders"
+        },
+        {
+          "player_id": "axar-patel",
+          "player_name": "Axar Patel",
+          "ipl_team": "Delhi Capitals"
+        },
+        {
+          "player_id": "ayush-mhatre",
+          "player_name": "Ayush Mhatre",
+          "ipl_team": "Chennai Super Kings"
+        },
+        {
+          "player_id": "dewald-brevis",
+          "player_name": "Dewald Brevis",
+          "ipl_team": "Chennai Super Kings"
+        },
+        {
+          "player_id": "jofra-archer",
+          "player_name": "Jofra Archer",
+          "ipl_team": "Rajasthan Royals"
+        },
+        {
+          "player_id": "kuldeep-yadav",
+          "player_name": "Kuldeep Yadav",
+          "ipl_team": "Delhi Capitals"
+        },
+        {
+          "player_id": "mitchell-starc",
+          "player_name": "Mitchell Starc",
+          "ipl_team": "Delhi Capitals"
+        },
+        {
+          "player_id": "mohammed-siraj",
+          "player_name": "Mohammed Siraj",
+          "ipl_team": "Gujarat Titans"
+        },
+        {
+          "player_id": "ravi-bishnoi",
+          "player_name": "Ravi Bishnoi",
+          "ipl_team": "Rajasthan Royals"
+        },
+        {
+          "player_id": "riyan-parag",
+          "player_name": "Riyan Parag",
+          "ipl_team": "Rajasthan Royals"
+        },
+        {
+          "player_id": "sunil-narine",
+          "player_name": "Sunil Narine",
+          "ipl_team": "Kolkata Knight Riders"
+        },
+        {
+          "player_id": "suryakumar-yadav",
+          "player_name": "Suryakumar Yadav",
+          "ipl_team": "Mumbai Indians"
+        },
+        {
+          "player_id": "travis-head",
+          "player_name": "Travis Head",
+          "ipl_team": "Sunrisers Hyderabad"
+        },
+        {
+          "player_id": "tristan-stubbs",
+          "player_name": "Tristan Stubbs",
+          "ipl_team": "Delhi Capitals"
+        },
+        {
+          "player_id": "virat-kohli",
+          "player_name": "Virat Kohli",
+          "ipl_team": "Royal Challengers Bengaluru"
+        },
+        {
+          "player_id": "will-jacks",
+          "player_name": "Will Jacks",
+          "ipl_team": "Mumbai Indians"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "username": "akshar",
+      "password": "ipl2025",
+      "team_name": "chu's chuths",
+      "is_admin": false,
+      "roster": [
+        {
+          "player_id": "abhishek-sharma",
+          "player_name": "Abhishek Sharma",
+          "ipl_team": "Sunrisers Hyderabad"
+        },
+        {
+          "player_id": "avesh-khan",
+          "player_name": "Avesh Khan",
+          "ipl_team": "Lucknow Super Giants"
+        },
+        {
+          "player_id": "cameron-green",
+          "player_name": "Cameron Green",
+          "ipl_team": "Kolkata Knight Riders"
+        },
+        {
+          "player_id": "harshal-patel",
+          "player_name": "Harshal Patel",
+          "ipl_team": "Sunrisers Hyderabad"
+        },
+        {
+          "player_id": "jos-buttler",
+          "player_name": "Jos Buttler",
+          "ipl_team": "Gujarat Titans"
+        },
+        {
+          "player_id": "josh-hazelwood",
+          "player_name": "Josh Hazelwood",
+          "ipl_team": "Royal Challengers Bengaluru"
+        },
+        {
+          "player_id": "kagiso-rabada",
+          "player_name": "Kagiso Rabada",
+          "ipl_team": "Gujarat Titans"
+        },
+        {
+          "player_id": "khaleel-ahmed",
+          "player_name": "Khaleel Ahmed",
+          "ipl_team": "Chennai Super Kings"
+        },
+        {
+          "player_id": "kl-rahul",
+          "player_name": "KL Rahul",
+          "ipl_team": "Delhi Capitals"
+        },
+        {
+          "player_id": "matheesha-pathirana",
+          "player_name": "Matheesha Pathirana",
+          "ipl_team": "Kolkata Knight Riders"
+        },
+        {
+          "player_id": "mayank-yadav",
+          "player_name": "Mayank Yadav",
+          "ipl_team": "Lucknow Super Giants"
+        },
+        {
+          "player_id": "mohammed-shami",
+          "player_name": "Mohammed Shami",
+          "ipl_team": "Lucknow Super Giants"
+        },
+        {
+          "player_id": "nicholas-pooran",
+          "player_name": "Nicholas Pooran",
+          "ipl_team": "Lucknow Super Giants"
+        },
+        {
+          "player_id": "rajat-patidar",
+          "player_name": "Rajat Patidar",
+          "ipl_team": "Royal Challengers Bengaluru"
+        },
+        {
+          "player_id": "ravindra-jadeja",
+          "player_name": "Ravindra Jadeja",
+          "ipl_team": "Rajasthan Royals"
+        },
+        {
+          "player_id": "rohit-sharma",
+          "player_name": "Rohit Sharma",
+          "ipl_team": "Mumbai Indians"
+        },
+        {
+          "player_id": "ruturaj-gaikwad",
+          "player_name": "Ruturaj Gaikwad",
+          "ipl_team": "Chennai Super Kings"
+        },
+        {
+          "player_id": "shashank-singh",
+          "player_name": "Shashank Singh",
+          "ipl_team": "Punjab Kings"
+        },
+        {
+          "player_id": "shubman-gill",
+          "player_name": "Shubman Gill",
+          "ipl_team": "Gujarat Titans"
+        },
+        {
+          "player_id": "yuzvendra-chahal",
+          "player_name": "Yuzvendra Chahal",
+          "ipl_team": "Punjab Kings"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "username": "yajat",
+      "password": "ipl2025",
+      "team_name": "mojito",
+      "is_admin": false,
+      "roster": [
+        {
+          "player_id": "arshdeep-singh",
+          "player_name": "Arshdeep Singh",
+          "ipl_team": "Punjab Kings"
+        },
+        {
+          "player_id": "ben-duckett",
+          "player_name": "Ben Duckett",
+          "ipl_team": "Delhi Capitals"
+        },
+        {
+          "player_id": "david-miller",
+          "player_name": "David Miller",
+          "ipl_team": "Delhi Capitals"
+        },
+        {
+          "player_id": "dhruv-jurel",
+          "player_name": "Dhruv Jurel",
+          "ipl_team": "Rajasthan Royals"
+        },
+        {
+          "player_id": "heinrich-klaasen",
+          "player_name": "Heinrich Klaasen",
+          "ipl_team": "Sunrisers Hyderabad"
+        },
+        {
+          "player_id": "jacob-duffy",
+          "player_name": "Jacob Duffy",
+          "ipl_team": "Royal Challengers Bengaluru"
+        },
+        {
+          "player_id": "jasprit-bumrah",
+          "player_name": "Jasprit Bumrah",
+          "ipl_team": "Mumbai Indians"
+        },
+        {
+          "player_id": "jitesh-sharma",
+          "player_name": "Jitesh Sharma",
+          "ipl_team": "Royal Challengers Bengaluru"
+        },
+        {
+          "player_id": "nitish-rana",
+          "player_name": "Nitish Rana",
+          "ipl_team": "Delhi Capitals"
+        },
+        {
+          "player_id": "pat-cummins",
+          "player_name": "Pat Cummins",
+          "ipl_team": "Sunrisers Hyderabad"
+        },
+        {
+          "player_id": "rahul-tripathi",
+          "player_name": "Rahul Tripathi",
+          "ipl_team": "Kolkata Knight Riders"
+        },
+        {
+          "player_id": "rashid-khan",
+          "player_name": "Rashid Khan",
+          "ipl_team": "Gujarat Titans"
+        },
+        {
+          "player_id": "rinku-singh",
+          "player_name": "Rinku Singh",
+          "ipl_team": "Kolkata Knight Riders"
+        },
+        {
+          "player_id": "rishabh-pant",
+          "player_name": "Rishabh Pant",
+          "ipl_team": "Lucknow Super Giants"
+        },
+        {
+          "player_id": "sam-curran",
+          "player_name": "Sam Curran",
+          "ipl_team": "Rajasthan Royals"
+        },
+        {
+          "player_id": "shreyas-iyer",
+          "player_name": "Shreyas Iyer",
+          "ipl_team": "Punjab Kings"
+        },
+        {
+          "player_id": "t-natarajan",
+          "player_name": "T Natarajan",
+          "ipl_team": "Delhi Capitals"
+        },
+        {
+          "player_id": "tilak-varma",
+          "player_name": "Tilak Varma",
+          "ipl_team": "Mumbai Indians"
+        },
+        {
+          "player_id": "vaibhav-suryavanshi",
+          "player_name": "Vaibhav Suryavanshi",
+          "ipl_team": "Rajasthan Royals"
+        },
+        {
+          "player_id": "washington-sundar",
+          "player_name": "Washington Sundar",
+          "ipl_team": "Gujarat Titans"
+        },
+        {
+          "player_id": "yashasvi-jaiswal",
+          "player_name": "Yashasvi Jaiswal",
+          "ipl_team": "Rajasthan Royals"
+        }
+      ]
+    }
+  ]
+}
