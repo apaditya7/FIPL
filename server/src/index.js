@@ -1,10 +1,14 @@
 import './loadEnv.js';
 import cors from 'cors';
 import express from 'express';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import { ensureAppReady } from './bootstrap.js';
 import { leagueRouter } from './routes/league.js';
 import { adminRouter } from './routes/admin.js';
 import { startScheduler } from './services/scheduler.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const app = express();
 const port = Number(process.env.PORT || 4000);
@@ -25,6 +29,10 @@ async function start() {
 
   app.use('/api/league', leagueRouter);
   app.use('/api/admin', adminRouter);
+
+  const distPath = path.resolve(__dirname, '../../web/dist');
+  app.use(express.static(distPath));
+  app.get('/{*path}', (_req, res) => res.sendFile(path.join(distPath, 'index.html')));
 
   app.listen(port, () => {
     console.log(`Server listening on http://localhost:${port}`);

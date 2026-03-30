@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "concurrently \"npm run dev --prefix server\" \"npm run dev --prefix web\"",
     "build": "npm run build --prefix web",
+    "render:build": "npm install && npm install --prefix web && npm run build --prefix web",
+    "render:start": "npm run start --prefix server",
     "start": "npm run start --prefix server",
     "db:seed": "npm run seed --prefix server",
     "sync:manual": "npm run sync --prefix server",
