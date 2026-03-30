@@ -212,7 +212,7 @@ function App() {
                     {currentMatch.matches?.length > 1 ? 'Today\'s fixtures' : `${currentMatch.homeTeam} vs ${currentMatch.awayTeam}`}
                   </h2>
                   <p className="mt-3 text-sm text-slate-300">
-                    Match date: {currentMatch.date} | Lock time: {formatDate(currentMatch.lockAtUtc)}
+                    Match date: {currentMatch.date}
                   </p>
                   {currentMatch.matches?.length > 1 ? (
                     <div className="mt-5 grid gap-3">

@@ -66,6 +66,8 @@ function getBowlingPoints(player) {
     total += scoringRules.five_wicket_haul;
   } else if (bowling.wickets >= 4) {
     total += scoringRules.four_wicket_haul;
+  } else if (bowling.wickets >= 3) {
+    total += scoringRules.three_wicket_haul;
   }
 
   total += bowling.maidens * scoringRules.maiden_over;

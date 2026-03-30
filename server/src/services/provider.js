@@ -36,6 +36,10 @@ function normalizePersonName(name) {
   return name?.toLowerCase().replace(/[^a-z0-9]+/g, '') || '';
 }
 
+const PERSON_NAME_ALIASES = new Map([
+  ['philsalt', 'philipsalt'],
+]);
+
 function sameTeams(match, homeTeam, awayTeam) {
   const targetTeams = [normalizeTeamName(homeTeam), normalizeTeamName(awayTeam)].sort();
   const matchTeams = [normalizeTeamName(match.homeTeam), normalizeTeamName(match.awayTeam)].sort();
@@ -105,13 +109,13 @@ function flattenCricbuzzMatches(payload) {
 }
 
 function findPlayerByName(playerMap, rawName) {
-  const normalizedTarget = normalizePersonName(rawName);
+  const normalizedTarget = PERSON_NAME_ALIASES.get(normalizePersonName(rawName)) || normalizePersonName(rawName);
   if (!normalizedTarget) {
     return null;
   }
 
   for (const player of playerMap.values()) {
-    const normalizedPlayerName = normalizePersonName(player.playerName);
+    const normalizedPlayerName = PERSON_NAME_ALIASES.get(normalizePersonName(player.playerName)) || normalizePersonName(player.playerName);
     if (
       normalizedPlayerName === normalizedTarget ||
       normalizedPlayerName.includes(normalizedTarget) ||
