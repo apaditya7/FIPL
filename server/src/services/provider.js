@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { DateTime } from 'luxon';
 import { appConfig } from '../config.js';
+import { normalizePersonName, personNameMatches } from '../utils/playerNames.js';
 
 const API_BASE_URL = process.env.API_BASE_URL || 'https://api.cricapi.com/v1';
 const API_SOURCE = process.env.API_SOURCE || 'cricapi';
@@ -31,14 +32,6 @@ async function fetchJson(url) {
 function normalizeTeamName(name) {
   return name?.trim()?.toLowerCase() || '';
 }
-
-function normalizePersonName(name) {
-  return name?.toLowerCase().replace(/[^a-z0-9]+/g, '') || '';
-}
-
-const PERSON_NAME_ALIASES = new Map([
-  ['philsalt', 'philipsalt'],
-]);
 
 function sameTeams(match, homeTeam, awayTeam) {
   const targetTeams = [normalizeTeamName(homeTeam), normalizeTeamName(awayTeam)].sort();
@@ -109,23 +102,46 @@ function flattenCricbuzzMatches(payload) {
 }
 
 function findPlayerByName(playerMap, rawName) {
-  const normalizedTarget = PERSON_NAME_ALIASES.get(normalizePersonName(rawName)) || normalizePersonName(rawName);
+  const normalizedTarget = normalizePersonName(rawName);
   if (!normalizedTarget) {
     return null;
   }
 
   for (const player of playerMap.values()) {
-    const normalizedPlayerName = PERSON_NAME_ALIASES.get(normalizePersonName(player.playerName)) || normalizePersonName(player.playerName);
-    if (
-      normalizedPlayerName === normalizedTarget ||
-      normalizedPlayerName.includes(normalizedTarget) ||
-      normalizedTarget.includes(normalizedPlayerName)
-    ) {
+    if (personNameMatches(player.playerName, rawName)) {
       return player;
     }
   }
 
   return null;
+}
+
+function buildEmptyPlayer(name) {
+  return {
+    playerId: '',
+    playerName: name,
+    teamName: null,
+    batting: { runs: 0, balls: 0, fours: 0, sixes: 0, strikeRate: 0, dismissal: '' },
+    bowling: { wickets: 0, overs: 0, maidens: 0, economy: 0 },
+    fielding: { catches: 0, stumpings: 0, directRunOuts: 0, runOutAssists: 0 },
+  };
+}
+
+function getOrCreatePlayerByName(playerMap, rawName) {
+  const playerName = rawName?.trim();
+  if (!playerName) {
+    return null;
+  }
+
+  const existing = findPlayerByName(playerMap, playerName);
+  if (existing) {
+    return existing;
+  }
+
+  const key = `name:${normalizePersonName(playerName)}`;
+  const created = buildEmptyPlayer(playerName);
+  playerMap.set(key, created);
+  return created;
 }
 
 function applyFieldingFromDismissal(playerMap, dismissal) {
@@ -136,7 +152,7 @@ function applyFieldingFromDismissal(playerMap, dismissal) {
 
   const caughtAndBowled = text.match(/^c\s*&\s*b\s+(.+)$/i);
   if (caughtAndBowled) {
-    const bowler = findPlayerByName(playerMap, caughtAndBowled[1]);
+    const bowler = getOrCreatePlayerByName(playerMap, caughtAndBowled[1]);
     if (bowler) {
       bowler.fielding.catches += 1;
     }
@@ -145,7 +161,7 @@ function applyFieldingFromDismissal(playerMap, dismissal) {
 
   const caught = text.match(/^c\s+(.+?)\s+b\s+(.+)$/i);
   if (caught) {
-    const fielder = findPlayerByName(playerMap, caught[1]);
+    const fielder = getOrCreatePlayerByName(playerMap, caught[1]);
     if (fielder) {
       fielder.fielding.catches += 1;
     }
@@ -154,7 +170,7 @@ function applyFieldingFromDismissal(playerMap, dismissal) {
 
   const stumped = text.match(/^st\s+(.+?)\s+b\s+(.+)$/i);
   if (stumped) {
-    const keeper = findPlayerByName(playerMap, stumped[1]);
+    const keeper = getOrCreatePlayerByName(playerMap, stumped[1]);
     if (keeper) {
       keeper.fielding.stumpings += 1;
     }
@@ -169,13 +185,13 @@ function applyFieldingFromDismissal(playerMap, dismissal) {
       .filter(Boolean);
 
     if (fielders.length === 1) {
-      const fielder = findPlayerByName(playerMap, fielders[0]);
+      const fielder = getOrCreatePlayerByName(playerMap, fielders[0]);
       if (fielder) {
         fielder.fielding.directRunOuts += 1;
       }
     } else {
       for (const fielderName of fielders) {
-        const fielder = findPlayerByName(playerMap, fielderName);
+        const fielder = getOrCreatePlayerByName(playerMap, fielderName);
         if (fielder) {
           fielder.fielding.runOutAssists += 1;
         }
@@ -254,9 +270,21 @@ function normalizeScorecard(raw) {
       },
     };
   });
+  const playerMap = new Map();
+
+  for (const player of normalizedPlayers) {
+    const key = player.playerId || `name:${normalizePersonName(player.playerName)}`;
+    if (key) {
+      playerMap.set(key, player);
+    }
+  }
+
+  for (const player of normalizedPlayers) {
+    applyFieldingFromDismissal(playerMap, player.batting.dismissal);
+  }
 
   return {
-    players: normalizedPlayers,
+    players: [...playerMap.values()],
     raw,
   };
 }

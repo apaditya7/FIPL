@@ -2,9 +2,9 @@ import { appConfig } from '../config.js';
 
 const scoringRules = appConfig.rules.points;
 
-function findBand(bands, value, thresholdKey) {
+function findBand(bands, value, thresholdValue, thresholdKey) {
   return bands.find((band) => {
-    if (thresholdKey && value < (band[thresholdKey] ?? 0)) {
+    if (thresholdKey && thresholdValue < (band[thresholdKey] ?? 0)) {
       return false;
     }
 
@@ -25,7 +25,7 @@ function getStrikeRatePoints(batting) {
     return 0;
   }
 
-  const band = findBand(scoringRules.strike_rate, batting.strikeRate, 'min_balls');
+  const band = findBand(scoringRules.strike_rate, batting.strikeRate, batting.balls, 'min_balls');
   return band?.points || 0;
 }
 
@@ -34,7 +34,7 @@ function getEconomyRatePoints(bowling) {
     return 0;
   }
 
-  const band = findBand(scoringRules.economy_rate, bowling.economy, 'min_overs');
+  const band = findBand(scoringRules.economy_rate, bowling.economy, bowling.overs, 'min_overs');
   return band?.points || 0;
 }
 

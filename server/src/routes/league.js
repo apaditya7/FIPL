@@ -17,6 +17,7 @@ leagueRouter.post('/captain/select', async (req, res) => {
     const selection = await selectCaptain({
       userId: Number(req.body.userId),
       playerId: req.body.playerId,
+      matchId: req.body.matchId,
     });
 
     res.json({ selection });

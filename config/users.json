@@ -83,9 +83,9 @@
           "ipl_team": "Punjab Kings"
         },
         {
-          "player_id": "rachin-ravindra",
-          "player_name": "Rachin Ravindra",
-          "ipl_team": "Kolkata Knight Riders"
+          "player_id": "pathum-nissanka",
+          "player_name": "Pathum Nissanka",
+          "ipl_team": "Delhi Capitals"
         },
         {
           "player_id": "sanju-samson",
@@ -98,8 +98,8 @@
           "ipl_team": "Chennai Super Kings"
         },
         {
-          "player_id": "trent-boult",
-          "player_name": "Trent Boult",
+          "player_id": "ryan-rickelton",
+          "player_name": "Ryan Rickelton",
           "ipl_team": "Mumbai Indians"
         },
         {
@@ -167,6 +167,11 @@
           "ipl_team": "Gujarat Titans"
         },
         {
+          "player_id": "nitish-kumar-reddy",
+          "player_name": "Nitish Kumar Reddy",
+          "ipl_team": "Sunrisers Hyderabad"
+        },
+        {
           "player_id": "ravi-bishnoi",
           "player_name": "Ravi Bishnoi",
           "ipl_team": "Rajasthan Royals"
@@ -202,9 +207,9 @@
           "ipl_team": "Royal Challengers Bengaluru"
         },
         {
-          "player_id": "will-jacks",
-          "player_name": "Will Jacks",
-          "ipl_team": "Mumbai Indians"
+          "player_id": "cooper-connolly",
+          "player_name": "Cooper Connolly",
+          "ipl_team": "Punjab Kings"
         }
       ]
     },
@@ -266,9 +271,9 @@
           "ipl_team": "Kolkata Knight Riders"
         },
         {
-          "player_id": "mayank-yadav",
-          "player_name": "Mayank Yadav",
-          "ipl_team": "Lucknow Super Giants"
+          "player_id": "sameer-rizvi",
+          "player_name": "Sameer Rizvi",
+          "ipl_team": "Delhi Capitals"
         },
         {
           "player_id": "mohammed-shami",
@@ -375,9 +380,9 @@
           "ipl_team": "Sunrisers Hyderabad"
         },
         {
-          "player_id": "rahul-tripathi",
-          "player_name": "Rahul Tripathi",
-          "ipl_team": "Kolkata Knight Riders"
+          "player_id": "prince-yadav",
+          "player_name": "Prince Yadav",
+          "ipl_team": "Lucknow Super Giants"
         },
         {
           "player_id": "rashid-khan",
@@ -395,9 +400,9 @@
           "ipl_team": "Lucknow Super Giants"
         },
         {
-          "player_id": "sam-curran",
-          "player_name": "Sam Curran",
-          "ipl_team": "Rajasthan Royals"
+          "player_id": "sarfaraz-khan",
+          "player_name": "Sarfaraz Khan",
+          "ipl_team": "Chennai Super Kings"
         },
         {
           "player_id": "shreyas-iyer",

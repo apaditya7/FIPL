@@ -10,6 +10,7 @@ export default async function handler(req, res) {
     const selection = await selectCaptain({
       userId: Number(body.userId),
       playerId: body.playerId,
+      matchId: body.matchId,
     });
     json(res, 200, { selection });
   } catch (error) {

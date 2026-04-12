@@ -64,3 +64,60 @@ test('calculatePlayerPoints applies duck penalty only when dismissed', () => {
   assert.equal(outForDuck.total, -10);
   assert.equal(notOutDuck.total, 0);
 });
+
+test('calculatePlayerPoints applies the three wicket haul bonus', () => {
+  const result = calculatePlayerPoints({
+    batting: {
+      runs: 0,
+      balls: 0,
+      fours: 0,
+      sixes: 0,
+      strikeRate: 0,
+      dismissal: '',
+    },
+    bowling: {
+      wickets: 3,
+      overs: 4,
+      maidens: 0,
+      economy: 6,
+    },
+    fielding: {
+      catches: 0,
+      stumpings: 0,
+      directRunOuts: 0,
+      runOutAssists: 0,
+    },
+  });
+
+  assert.equal(result.bowlingPoints, 85);
+  assert.equal(result.total, 85);
+});
+
+test('calculatePlayerPoints does not apply rate penalties before minimum balls or overs', () => {
+  const result = calculatePlayerPoints({
+    batting: {
+      runs: 1,
+      balls: 2,
+      fours: 0,
+      sixes: 0,
+      strikeRate: 50,
+      dismissal: 'run out',
+    },
+    bowling: {
+      wickets: 0,
+      overs: 1,
+      maidens: 0,
+      economy: 22,
+    },
+    fielding: {
+      catches: 0,
+      stumpings: 0,
+      directRunOuts: 0,
+      runOutAssists: 0,
+    },
+  });
+
+  assert.equal(result.battingPoints, 1);
+  assert.equal(result.bowlingPoints, 0);
+  assert.equal(result.total, 1);
+});

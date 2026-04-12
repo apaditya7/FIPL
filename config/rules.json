@@ -5,7 +5,8 @@
   },
   "captain": {
     "single_match_lock_time_sgt": "21:45",
-    "double_header_lock_time_sgt": "18:15",
+    "double_header_first_match_lock_time_sgt": "18:00",
+    "double_header_second_match_lock_time_sgt": "22:00",
     "default_multiplier": 2,
     "auto_assign_only_from_playing_teams": true
   },
